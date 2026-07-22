@@ -1,3 +1,7 @@
+> **Project Status: On Hold — Scoped as "MelodAI Lite"**
+>
+> Development is currently paused. The implementation in this repo is a working but small-scale system: a monophonic LSTM melody model plus a lightweight tabular Q-learning feedback loop. It is not a general-purpose or multi-instrument AI composition system, and the GUI is incomplete (see "How to Use" below) — treat this as an experiment/prototype, not a finished product.
+
 # 🎼 MelodAI
 
 MelodAI is an intelligent melody generation system that learns your musical taste through feedback and creates original compositions. It combines LSTM-based neural networks with reinforcement learning (RL) and music theory to generate rhythmically and harmonically pleasing melodies.
