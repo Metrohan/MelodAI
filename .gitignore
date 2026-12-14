@@ -5,3 +5,11 @@ __pycache__/
 models/
 *.mid
 data/
+/.venv/
+/.melodai-output/
+/.pytest_cache/
+/.ruff_cache/
+/checkpoints/
+*.safetensors
+
+/dist/
