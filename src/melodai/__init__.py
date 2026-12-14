@@ -1,0 +1,1 @@
+"""Local symbolic music composition."""

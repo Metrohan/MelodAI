@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling==1.28.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "melodai"
+version = "2.0.0a1"
+description = "Local symbolic music composition"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["mido>=1.3.3,<2"]
+
+[project.scripts]
+melodai = "melodai.cli:main"
+melodai-library = "melodai.library_cli:main"
+melodai-studio = "melodai.studio:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<10", "ruff>=0.11,<1"]
+research = ["miditok>=3.0.6,<4"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/.github/workflows/ci.yml",
+    "/LICENSE",
+    "/README.md",
+    "/benchmarks",
+    "/docs",
+    "/pyproject.toml",
+    "/requirements.txt",
+    "/src",
+    "/tasks/phase-0/TESTS.md",
+    "/tasks/phase-0/legacy-recovery.freeze.txt",
+    "/tests",
+    "/uv.lock",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/melodai"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

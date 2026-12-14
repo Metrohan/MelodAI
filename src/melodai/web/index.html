@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#182820">
+  <title>MelodAI Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Composition library">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>MelodAI<span class="brand-sub">Studio</span></span>
+      </a>
+      <button class="new" type="button" id="new"><span aria-hidden="true">＋</span> New composition</button>
+      <div class="history-title">Library</div>
+      <nav id="history" class="history" aria-label="Saved compositions"></nav>
+      <p id="history-empty" class="history-empty">Your compositions will appear here.</p>
+      <div class="sidebar-footer"><span class="online" aria-hidden="true"></span> Local workspace</div>
+    </aside>
+    <main class="workspace">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">COMPOSITION</p>
+          <h1>Studio</h1>
+        </div>
+        <button class="secondary download" id="download" type="button" disabled>
+          <span aria-hidden="true">↓</span> Download MIDI
+        </button>
+      </header>
+      <div class="work-grid">
+        <section class="card composer" aria-labelledby="compose-title">
+          <header class="card-head">
+            <h2 id="compose-title">Compose</h2>
+          </header>
+          <form id="compose">
+            <label for="prompt">Prompt</label>
+            <textarea id="prompt" maxlength="512" rows="4" placeholder="A quiet piano piece in A minor…">Calm piano and violin in A minor at 90 BPM for 4 bars</textarea>
+            <div class="fields">
+              <label>Tempo <input id="bpm" type="number" min="40" max="240" placeholder="Auto"></label>
+              <label>Length <select id="bars"><option value="">Auto</option></select></label>
+              <label>Key <select id="tonic"><option value="">Auto</option></select></label>
+              <label>Scale <select id="scale"><option value="">Auto</option></select></label>
+            </div>
+            <details class="instruments">
+              <summary>Instruments <span id="instrument-summary">From prompt</span></summary>
+              <div id="instruments" class="instrument-choice"></div>
+            </details>
+            <label class="seed">Seed <input id="seed" inputmode="numeric" pattern="[0-9]{1,20}" maxlength="20" value="42"></label>
+            <button class="primary generate" id="generate" type="submit">Generate variations <span aria-hidden="true">↗</span></button>
+            <p class="form-message" id="status" role="status"></p>
+          </form>
+        </section>
+        <section class="card score-card" aria-labelledby="score-title">
+          <header class="card-head score-head">
+            <div>
+              <h2 id="score-title">Piano roll</h2>
+              <p id="score-meta" class="muted">Generate a composition to begin</p>
+            </div>
+            <button class="play" id="play" type="button" disabled aria-label="Play preview">▶</button>
+          </header>
+          <div id="roll-wrap" class="roll-wrap">
+            <div class="ruler" id="ruler" aria-label="Measures"></div>
+            <div class="roll" id="roll" role="img" aria-label="Piano roll"></div>
+          </div>
+          <div id="legend" class="legend" aria-label="Instrument colors"></div>
+          <div class="takes">
+            <div class="section-head"><h2>Variations</h2><span id="ranking-info" class="muted">0 candidates</span></div>
+            <div class="take-list" id="takes"></div>
+          </div>
+        </section>
+        <section class="card compare" aria-labelledby="compare-title">
+          <div class="compare-head">
+            <h2 id="compare-title">Compare</h2>
+            <p class="muted">Listen to two variations and choose which you prefer.</p>
+          </div>
+          <div class="comparison-controls">
+            <label>A<select id="compare-a" aria-label="Variation A" disabled></select></label>
+            <button class="secondary small" id="listen-a" type="button" disabled>Play A</button>
+            <label>B<select id="compare-b" aria-label="Variation B" disabled></select></label>
+            <button class="secondary small" id="listen-b" type="button" disabled>Play B</button>
+          </div>
+          <div class="votes" aria-label="Vote">
+            <button class="secondary choice" type="button" data-vote="a" disabled>Prefer A</button>
+            <button class="secondary choice" type="button" data-vote="b" disabled>Prefer B</button>
+            <button class="secondary" type="button" data-vote="tie" disabled>Tie</button>
+            <button class="text-button" type="button" data-vote="skip" disabled>Skip</button>
+          </div>
+          <p class="form-message" id="vote-status" role="status"></p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

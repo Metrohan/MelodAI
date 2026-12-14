@@ -1,116 +1,36 @@
-> **Project Status: On Hold — Scoped as "MelodAI Lite"**
->
-> Development is currently paused. The implementation in this repo is a working but small-scale system: a monophonic LSTM melody model plus a lightweight tabular Q-learning feedback loop. It is not a general-purpose or multi-instrument AI composition system, and the GUI is incomplete (see "How to Use" below) — treat this as an experiment/prototype, not a finished product.
+# MelodAI 2.0 alpha
 
-# 🎼 MelodAI
+MelodAI is a local MIDI composition studio. Generate short variations with a prompt or musical controls, preview them on a piano roll, and use A/B comparisons to teach the studio how to rank future candidates.
 
-MelodAI is an intelligent melody generation system that learns your musical taste through feedback and creates original compositions. It combines LSTM-based neural networks with reinforcement learning (RL) and music theory to generate rhythmically and harmonically pleasing melodies.
+![MelodAI Studio showing a four-bar piano and violin composition](docs/assets/studio.png)
 
-## 🚀 Features
+## Run the studio
 
-- 🎶 Melody generation using an LSTM model
-- 🔁 Adaptive learning with user feedback (1–5 rating)
-- 🎹 Smart chord and rhythm generation based on music theory
-- 🧠 Lightweight Reinforcement Learning agent (Q-learning)
-- 🖥️ Simple and intuitive GUI (built with Tkinter)
-- 💾 MIDI export support for listening or further editing
+From the project directory, with [uv](https://docs.astral.sh/uv/getting-started/installation/) installed:
 
-## 📂 Folder Structure
-
-```
-MelodAI/
-├── data/                # (Optional) User's own MIDI dataset (ignored by Git)
-├── models/              # Trained models (saved weights)
-├── src/                 # Source code
-│   ├── main.py              # Melody generation and training loop
-│   ├── gui.py               # Tkinter GUI app
-│   ├── agent.py             # FeedbackAgent (Q-learning)
-│   ├── model.py             # LSTMComposer (Keras-based)
-│   ├── data_utils.py        # MIDI loading and preprocessing
-│   ├── smart_chords.py      # Chord and rhythm generation
-│   └── utils.py             # Miscellaneous helpers
-├── requirements.txt     # Python dependencies
-├── README.md            # This file
-├── .gitignore           # Files to be ignored by Git
-└── LICENSE              # Project license
+```sh
+uv sync --locked --no-dev --python 3.12
+uv run --locked --no-dev melodai-studio
 ```
 
-## 🛠️ Installation
+Open [MelodAI Studio](http://127.0.0.1:8877). Pick **Generate variations** to save four candidates, then listen, vote, or download a MIDI file. The app runs offline after the Python packages are installed. Compositions and votes live in your local SQLite library. See the [studio guide](docs/PHASE_3_STUDIO.md) for changing its port or library location.
 
-Make sure you have **Python 3.7+** installed. Then, install the dependencies:
+## Command line
 
-```bash
-pip install -r requirements.txt
-```
-For playing compositions, you must install [MuseScore](https://musescore.org/en) and configure the music21 to play with it.
-
-```bash
-import music21
-music21.configure.run()
+```sh
+uv run --locked --no-dev melodai "Melancholic piano and violin in A minor at 90 BPM for 8 bars" \
+  --seed 42 --output .melodai-output
 ```
 
-## 🎛️ How to Use
+Choose a new destination directory. It receives the MIDI files and a manifest of resolved controls, seed and score events. The [library guide](docs/PHASE_2_PERSONALIZATION.md) shows how to import this set, record A/B votes and rank candidates from the command line.
 
-1. Launch the GUI (under development):
+## Alpha scope
 
-```bash
-python src/gui.py
-```
+The current CPU engine uses composition rules and a limited English prompt vocabulary. Supported controls include 4/4, four to eight bars, 40 to 240 BPM, four scales and up to four parts. A/B feedback changes candidate ranking. The evaluation measures MIDI controls and learning from a simulated preference. Human listening results are pending.
 
-2. Select a folder containing your own `.mid` (MIDI) files.
-3. Click “Generate Melody” to let the AI compose a new melody.
-4. Use “Play” to listen, and rate the melody from 1 to 5 using the GUI.
-5. The agent learns your preference over time and updates its strategy.
-6. Click “Save Best” to export the best composition as a `.mid` file.
+- [Evaluation and reproducibility](docs/PHASE_4_EVALUATION.md)
+- [Alpha release notes](docs/ALPHA_RELEASE_NOTES.md)
+- [Legacy audit](docs/LEGACY_AUDIT.md) and [original LSTM project](https://github.com/Metrohan/MelodAI/tree/7a66dc1af675461f3e01acc2eb7e7767ae5668da)
+- [MIT license](LICENSE)
 
-We recommend you to run this AI model with Python files cause of not-complete GUI.
-
-## 🧠 AI Architecture
-
-- **LSTMComposer**: A deep learning model trained on sequences of notes to predict the next note in a melody.
-- **FeedbackAgent**: A simple reinforcement learning agent that updates its Q-values based on your feedback scores.
-- **Smart Chords**: Adds appropriate chords based on scale degrees and inferred harmony (basic C major is default).
-- **Rhythmic Patterns**: Melodies are enhanced with predefined or randomized rhythms.
-
-## ✅ Requirements
-
-- `tensorflow`
-- `numpy`
-- `music21`
-- `tk`
-
-You can install them via:
-
-```bash
-pip install tensorflow numpy music21 tk
-```
-
-## 📈 Feedback-Driven Learning
-
-Each time you rate a melody:
-- The agent maps the melody to a simplified state.
-- Rewards are stored in a Q-table.
-- Over time, melodies that receive higher ratings are favored.
-
-This process personalizes the generator to your preferences.
-
-## 🎹 MIDI Files
-
-You can use any folder of `.mid` files as training data. Ensure the files are monophonic or compatible with melody extraction.
-
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please fork the repository and open a pull request with your improvements, whether it’s:
-- Improved training routines
-- Better harmony inference
-- Advanced RL algorithms
-- More UI features
-
----
-
-Created by [Metehan Günen](https://github.com/Metrohan) & [Musa Emre Delen](https://github.com/Polsyia)
+Run the local checks with `uv run --locked pytest` and `uv run --locked ruff check src/melodai tests benchmarks`.
